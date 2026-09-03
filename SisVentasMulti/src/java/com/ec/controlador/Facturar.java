@@ -2012,12 +2012,17 @@ public class Facturar extends SelectorComposer<Component> {
                 totalDescuento = valorDescuento;
                 //descuentoValorFinal.setScale(5, RoundingMode.UP);
 
-                subTotalCotizacion = ArchivoUtils.redondearDecimales(subTotalCotizacion, 2);
+               subTotalCotizacion = ArchivoUtils.redondearDecimales(subTotalCotizacion, 2);
                 subTotalBaseCero = ArchivoUtils.redondearDecimales(subTotalBaseCero, 2);
-                valorTotalCotizacion = ArchivoUtils.redondearDecimales(valorTotalCotizacion, 2);
+//                valorTotalCotizacion = ArchivoUtils.redondearDecimales(valorTotalCotizacion, 2);
                 valorTotalInicialVent = ArchivoUtils.redondearDecimales(valorTotalInicialVent, 2);
                 ivaCotizacion = ArchivoUtils.redondearDecimales(ivaCotizacion, 2);
                 descuentoValorFinal = ArchivoUtils.redondearDecimales(descuentoValorFinal, 2);
+                valorTotalCotizacion = ArchivoUtils.redondearDecimales(subTotalBaseCero.
+                        add(subTotalCotizacion5).
+                        add(subTotalCotizacion15)
+                        .add(ivaCotizacion5)
+                        .add(ivaCotizacion15), 2);
 
             } catch (Exception e) {
                 System.out.println("error de calculo de valores " + e);
