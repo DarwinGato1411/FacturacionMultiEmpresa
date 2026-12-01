@@ -1,0 +1,147 @@
+/* Geovanna: banner navy, logo izquierda, texto blanco, Salir rojo */
+.banner,
+.z-north,
+.z-north-body,
+.z-north-noborder {
+  background: #122536 !important;
+  background-color: #122536 !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+
+.banner .banner-top,
+.banner > .z-div.banner-top {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 52px;
+  padding: 4px 16px 4px 12px;
+  box-sizing: border-box;
+  float: none !important;
+}
+
+.banner .banner-top-logo,
+.banner .banner-top-utils {
+  float: none !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto;
+}
+
+.banner .banner-top-utils {
+  margin-left: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+.banner .logo_defact,
+.banner .z-image.logo_defact,
+.banner img.logo_defact {
+  display: block !important;
+  height: 42px !important;
+  width: auto !important;
+  max-width: 220px !important;
+  object-fit: contain !important;
+}
+
+.banner .banner-top .z-toolbar,
+.banner .banner-top .z-toolbar-end {
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  height: auto !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  white-space: nowrap;
+}
+
+.banner .banner-top .z-toolbarbutton,
+.banner .banner-top .z-toolbarbutton-content,
+.banner .banner-top .z-toolbarbutton-cnt,
+.banner .banner-top .labelNuevo,
+.banner .banner-top .z-label {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 none !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.banner .logout,
+.banner .labelLogout,
+.banner .logout span,
+.banner .icon_exit,
+.banner .banner-logout,
+.banner .banner-logout-text {
+  color: #ff3b30 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.banner .z-menubar,
+.banner .z-menubar-hor,
+.banner .wrapper_menu,
+.banner .wrapper_menu table,
+.banner .wrapper_menu tbody,
+.banner .wrapper_menu tr,
+.banner .wrapper_menu td {
+  background: #2b6b9e !important;
+  background-color: #2b6b9e !important;
+  background-image: none !important;
+  border: 0 none !important;
+  color: #ffffff !important;
+}
+
+.banner .z-menu,
+.banner .z-menu-over,
+.banner .z-menu-seld,
+.banner .z-menu-hover,
+.banner .menu_child,
+.banner .menu_child:hover,
+.banner .z-menu-inner,
+.banner .z-menu-inner-l,
+.banner .z-menu-inner-m,
+.banner .z-menu-inner-r,
+.banner .z-menu-btn,
+.banner .z-menu-text,
+.banner .z-menu-content,
+.banner .z-menu-cnt,
+.banner .z-menu-inner-m .z-menu-btn,
+.banner .menu_child .z-menu-text {
+  color: #ffffff !important;
+  background: #2b6b9e !important;
+  background-color: #2b6b9e !important;
+  background-image: none !important;
+}
+
+.banner .z-menu-over,
+.banner .z-menu-seld,
+.banner .menu_child:hover {
+  background: #7cb342 !important;
+  background-color: #7cb342 !important;
+}
+
+.banner .z-menu-over .z-menu-btn,
+.banner .z-menu-over .z-menu-text,
+.banner .z-menu-seld .z-menu-btn,
+.banner .z-menu-seld .z-menu-text,
+.banner .menu_child:hover .z-menu-btn,
+.banner .menu_child:hover .z-menu-text {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.z-menupopup .menu_item,
+.z-menupopup .menu_item::before,
+.submenu .menu_item,
+.submenu .menu_item::before {
+  color: #122536 !important;
+  background: transparent !important;
+}

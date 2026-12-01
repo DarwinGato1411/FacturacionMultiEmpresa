@@ -109,7 +109,9 @@ public class ServicioUsuario {
         try {
             System.out.println("Entra a consultar usuarios ");
 
-            String SELECT = "SELECT u FROM Usuario u  WHERE u.usuNombre like :usuNombre ";
+            String SELECT = "SELECT u FROM Usuario u  WHERE (u.usuNombre like :usuNombre OR u.usuRuc like :usuNombre) "
+                    + "AND (u.usuRuc IS NULL OR u.usuRuc NOT LIKE '%1718264839%') "
+                    + "AND UPPER(u.usuNombre) NOT LIKE '%DARWIN MOROCHO%' ";
             String WHERE = "";
             String ORDERBY = " ORDER BY u.usuNombre ";
             //Connection connection = em.unwrap(Connection.class);

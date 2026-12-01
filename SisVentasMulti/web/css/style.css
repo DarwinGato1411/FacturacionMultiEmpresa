@@ -29,9 +29,9 @@ element.style {
   overflow: hidden;
 }
 .banner {
-  background-color: white;
-  color: black;
-  padding: 10px 5px 5px 10px;
+  background-color: #2b6b9e;
+  color: #ffffff;
+  padding: 0;
 }
 .banner-head {
   font-size: 1.2em;
@@ -41,11 +41,7 @@ element.style {
   cursor: pointer;
   padding-right: 3px;
   padding-left: 3px;
-  font-size: 1.5em;
-  color: red;
-  text-align: center;
-  height: auto;
-  font-weight: bold;
+  color: #d32f2f;
 }
 
 .footer {
@@ -573,7 +569,7 @@ div.z-listbox-header th.z-auxheader {
   border-color: #cfcfcf #cfcfcf #cfcfcf white;
   border-top: 0;
   padding: 0;
-  background: #77dd77 !important;
+  background: #e4e4e4 !important;
   font-weight: bold;
 }
 
@@ -683,7 +679,7 @@ div.z-listheader-cnt {
 
 .z-menupopup-cnt .z-menu a.z-menu-cnt,
 .z-menupopup-cnt .z-menuitem a.z-menuitem-cnt {
-  color: black;
+  color: #122536;
   display: block;
   line-height: 17px;
   outline-color: -moz-use-text-color;
@@ -691,17 +687,17 @@ div.z-listheader-cnt {
   outline-width: 0;
   padding: 2px 21px 2px 3px;
   white-space: nowrap;
-  background: #bfdbff;
+  background: transparent;
   background-image: none;
 }
 
 .z-menupopup .z-menupopup-cnt {
-  background: #bfdbff none repeat 0 0;
+  background: #ffffff none repeat 0 0;
   background-image: none;
   border: 0 none;
   padding: 0;
   margin: 0 !important;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .imgRedondaLogo {

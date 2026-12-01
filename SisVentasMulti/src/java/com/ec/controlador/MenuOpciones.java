@@ -27,8 +27,8 @@ public class MenuOpciones extends SelectorComposer<Component> {
 
     @Wire("#menuEmitirfact")
     Menu menuEmitirfact;
-//    @Wire("#menuVentas")
-//    Menu menuVentas;
+    @Wire("#menuVentas")
+    Menu menuVentas;
     @Wire("#menuCompras")
     Menu menuCompras;
     @Wire("#menuGuias")
@@ -55,6 +55,14 @@ public class MenuOpciones extends SelectorComposer<Component> {
 
     @Wire("#btnCodigoretencion")
     Menuitem btnCodigoretencion;
+    @Wire("#btnFacturarPar")
+    Menuitem btnFacturarPar;
+    @Wire("#btnFacturar")
+    Menuitem btnFacturar;
+    @Wire("#btnCierreCajaUsu")
+    Menuitem btnCierreCajaUsu;
+    @Wire("#btnListarCierre")
+    Menuitem btnListarCierre;
 
     UserCredential credential = new UserCredential();
     private String acceso = "";
@@ -71,19 +79,66 @@ public class MenuOpciones extends SelectorComposer<Component> {
         if (credential.getUsuarioSistema() != null) {
 
             if (credential.getUsuarioSistema().getUsuNivel() == 1) {
-                menuEmitirfact.setVisible(Boolean.FALSE);
-//                menuVentas.setVisible(Boolean.FALSE);
-                menuCompras.setVisible(Boolean.FALSE);
-                menuGuias.setVisible(Boolean.FALSE);
-                menuKardex.setVisible(Boolean.FALSE);
-                menuReportes.setVisible(Boolean.FALSE);
-                btnAdministarVenta.setVisible(Boolean.FALSE);
-                btnHisDeclaraciones.setVisible(Boolean.FALSE);
+                if (menuEmitirfact != null) {
+                    menuEmitirfact.setVisible(Boolean.FALSE);
+                }
+                if (menuCompras != null) {
+                    menuCompras.setVisible(Boolean.FALSE);
+                }
+                if (menuKardex != null) {
+                    menuKardex.setVisible(Boolean.FALSE);
+                }
+                if (menuReportes != null) {
+                    menuReportes.setVisible(Boolean.FALSE);
+                }
+                if (btnAdministarVenta != null) {
+                    btnAdministarVenta.setVisible(Boolean.FALSE);
+                }
+                if (btnHisDeclaraciones != null) {
+                    btnHisDeclaraciones.setVisible(Boolean.FALSE);
+                }
 
             } else {
-                muenGestionUsu.setVisible(Boolean.FALSE);
-                muenGestionEmpresas.setVisible(Boolean.FALSE);
-                btnGestionFactura.setVisible(Boolean.FALSE);
+                if (muenGestionUsu != null) {
+                    muenGestionUsu.setVisible(Boolean.FALSE);
+                }
+                if (muenGestionEmpresas != null) {
+                    muenGestionEmpresas.setVisible(Boolean.FALSE);
+                }
+                if (btnGestionFactura != null) {
+                    btnGestionFactura.setVisible(Boolean.FALSE);
+                }
+                if (credential.getTipoambiente() != null && credential.getTipoambiente().getAmParqueadero()) {
+                    if (btnFacturar != null) {
+                        btnFacturar.setVisible(Boolean.FALSE);
+                    }
+                    if (btnFacturarPar != null) {
+                        btnFacturarPar.setVisible(Boolean.TRUE);
+                    }
+                } else {
+                    if (btnFacturar != null) {
+                        btnFacturar.setVisible(Boolean.TRUE);
+                    }
+                    if (btnFacturarPar != null) {
+                        btnFacturarPar.setVisible(Boolean.FALSE);
+                    }
+                }
+
+                if (credential.getTipoambiente() != null && Boolean.TRUE.equals(credential.getTipoambiente().getAmCierreCaja())) {
+                    if (btnCierreCajaUsu != null) {
+                        btnCierreCajaUsu.setVisible(Boolean.TRUE);
+                    }
+                    if (btnListarCierre != null) {
+                        btnListarCierre.setVisible(Boolean.TRUE);
+                    }
+                } else {
+                    if (btnCierreCajaUsu != null) {
+                        btnCierreCajaUsu.setVisible(Boolean.FALSE);
+                    }
+                    if (btnListarCierre != null) {
+                        btnListarCierre.setVisible(Boolean.FALSE);
+                    }
+                }
             }
         }
     }
@@ -96,6 +151,11 @@ public class MenuOpciones extends SelectorComposer<Component> {
     @Listen("onClick = #btnFacturar")
     public void doFacturar() {
         Executions.sendRedirect("/venta/facturar.zul");
+    }
+
+    @Listen("onClick = #btnFacturarPar")
+    public void btnFacturarPar() {
+        Executions.sendRedirect("/venta/facturarpar.zul");
     }
 
     @Listen("onClick = #btnKardex")
@@ -297,6 +357,7 @@ public class MenuOpciones extends SelectorComposer<Component> {
     public void btnlistaOrden() {
         Executions.sendRedirect("/venta/listaorden.zul");
     }
+
     @Listen("onClick = #btnCodigoretencion")
     public void btnCodigoretencion() {
         Executions.sendRedirect("/administrar/codigoretenciones.zul");
@@ -311,7 +372,7 @@ public class MenuOpciones extends SelectorComposer<Component> {
     public void btnCierreCaja() {
 //        if (credential.getUsuarioSistema().getUsuNivel() != 1) {
         org.zkoss.zul.Window window = (org.zkoss.zul.Window) Executions.createComponents(
-                    "/nuevo/cierrecaja.zul", null, null);
+                "/nuevo/cierrecaja.zul", null, null);
         window.doModal();
 //        } else {
 //            Clients.showNotification("El usuario administrador no puede cerrar una caja",
@@ -324,7 +385,7 @@ public class MenuOpciones extends SelectorComposer<Component> {
     public void nuevoProducto() {
 
         org.zkoss.zul.Window window = (org.zkoss.zul.Window) Executions.createComponents(
-                    "/nuevo/producto.zul", null, null);
+                "/nuevo/producto.zul", null, null);
         window.doModal();
 
     }
@@ -333,7 +394,7 @@ public class MenuOpciones extends SelectorComposer<Component> {
     public void nuevoCliente() {
 
         org.zkoss.zul.Window window = (org.zkoss.zul.Window) Executions.createComponents(
-                    "/nuevo/cliente.zul", null, null);
+                "/nuevo/cliente.zul", null, null);
         window.doModal();
 
     }
@@ -368,5 +429,15 @@ public class MenuOpciones extends SelectorComposer<Component> {
     @Listen("onClick = #btnGestionFactura")
     public void btnGestionFactura() {
         Executions.sendRedirect("/administrar/gestionfactura.zul");
+    }
+
+    @Listen("onClick = #btnNotaVentasMovil")
+    public void btnNotaVentasMovil() {
+        Executions.sendRedirect("/venta/listafacturasmovil.zul");
+    }
+
+    @Listen("onClick = #btnFacturarMov")
+    public void btnFacturarMov() {
+        Executions.sendRedirect("/venta/facturamov.zul");
     }
 }

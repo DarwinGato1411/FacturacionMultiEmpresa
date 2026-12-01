@@ -486,6 +486,55 @@
                             </div>
                         </div>
                     </div>
+<!--                    <div class="container_row_input">
+                        <div class="wrapper_input_mod">
+                            <span>Banco / Entidad financiera: </span>
+                            <div class="wrapper_input_text" style="overflow:visible;">
+                                <combobox 
+                                    class="input_select_custom"
+                                    width="100%"
+                                    autodrop="true"
+                                    readonly="true"
+                                    model="@load(vm.listaBancos)"
+                                    selectedItem="@bind(vm.tipoambiente.amEntidadFinanciera)"
+                                    tooltiptext="Banco por defecto para cobros por transferencia">
+                                    <template name="model">
+                                        <comboitem label="@bind(each)" value="@bind(each)"/>
+                                    </template>
+                                </combobox>
+                            </div>
+                        </div>
+                    </div>-->
+                    <div class="container_row_input">
+                        <div class="wrapper_input_mod">
+                            <span>RUC proveedor: </span>
+                            <div class="wrapper_input_text">
+                                <div class="fa-solid fa-id-card icon"></div>
+                                <textbox 
+                                    value="@bind(vm.tipoambiente.amRucProveedor)" 
+                                    placeholder="RUC proveedor"
+                                    class="input_text"
+                                    tooltiptext="RUC del proveedor SRI"
+                                />
+                            </div>
+                        </div>
+                        <div class="wrapper_input_mod">
+                            <span>Envío automático SRI: </span>
+                            <div class="wrapper_input_text">
+                                <checkbox checked="@bind(vm.tipoambiente.amEnvioActivado)"
+                                          label="Activar reenvío automático"
+                                          tooltiptext="Activa o bloquea el envío automático al SRI"/>
+                            </div>
+                        </div>
+                        <div class="wrapper_input_mod">
+                            <span>Certificado SRI: </span>
+                            <div class="wrapper_input_text">
+                                <checkbox checked="@bind(vm.tipoambiente.activarCertificado)"
+                                          label="Activar certificado"
+                                          tooltiptext="Permite autorizar y reenviar facturas al SRI"/>
+                            </div>
+                        </div>
+                    </div>
 
                 
                 

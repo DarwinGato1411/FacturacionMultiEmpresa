@@ -79,6 +79,16 @@ public class GestionUsuarios {
         consultarUsuarios();
     }
 
+    @Command
+    @NotifyChange("listaTipoambientes")
+    public void activar(@BindingParam("valor") Tipoambiente tipoambiente) {
+        if (tipoambiente == null) {
+            return;
+        }
+        servicioTipoAmbiente.modificar(tipoambiente);
+        Clients.showNotification("Configuración actualizada",
+                Clients.NOTIFICATION_TYPE_INFO, null, "middle_center", 2000, true);
+    }
 
     /*ADMINISTRAR USUARIO*/
     private void cosultarUsuarios(String buscar) {

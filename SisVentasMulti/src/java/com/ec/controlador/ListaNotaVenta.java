@@ -131,22 +131,22 @@ public class ListaNotaVenta {
 
     @Command
     public void reporteNotaVenta(@BindingParam("valor") Factura valor) throws JRException, IOException, NamingException, SQLException {
-        reporteGeneral(valor.getFacNumero(), "FACT");
+        reporteGeneral(valor.getFacNumero(), "FACT",valor.getCod_tipoambiente().getCodTipoambiente());
     }
 
     @Command
     public void reporteComprobante(@BindingParam("valor") Factura valor) throws JRException, IOException, NamingException, SQLException {
-        reporteGeneral(valor.getFacNumNotaVenta(), "NTV");
+        reporteGeneral(valor.getFacNumNotaVenta(), "NTV",valor.getCod_tipoambiente().getCodTipoambiente());
     }
 
     @Command
     public void reporteFacturaPerzonalizada(@BindingParam("valor") Factura valor) throws JRException, IOException, NamingException, SQLException {
-        reporteGeneral(valor.getFacNumero(), "FACT5");
+        reporteGeneral(valor.getFacNumero(), "FACT5",valor.getCod_tipoambiente().getCodTipoambiente());
     }
 
     @Command
     public void reporteNotaVentaTicket(@BindingParam("valor") Factura valor) throws JRException, IOException, NamingException, SQLException {
-        reporteGeneral(valor.getFacNumNotaVenta(), "NTV");
+        reporteGeneral(valor.getFacNumNotaVenta(), "NTV",valor.getCod_tipoambiente().getCodTipoambiente());
     }
 
     @Command
@@ -171,7 +171,7 @@ public class ListaNotaVenta {
         }
     }
 
-    public void reporteGeneral(Integer numeroFactura, String tipo) throws JRException, IOException, NamingException, SQLException {
+    public void reporteGeneral(Integer numeroFactura, String tipo,Integer codTipoambiente) throws JRException, IOException, NamingException, SQLException {
 
         EntityManager emf = HelperPersistencia.getEMF();
 
@@ -196,6 +196,7 @@ public class ListaNotaVenta {
 
             //  parametros.put("codUsuario", String.valueOf(credentialLog.getAdUsuario().getCodigoUsuario()));
             parametros.put("numfactura", numeroFactura);
+            parametros.put("codTipoAmbiente", codTipoambiente);
 
             if (con != null) {
                 System.out.println("Conexión Realizada Correctamenteeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");

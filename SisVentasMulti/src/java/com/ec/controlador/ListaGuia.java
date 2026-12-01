@@ -17,7 +17,6 @@ import com.ec.untilitario.ArchivoUtils;
 import com.ec.untilitario.AutorizarDocumentos;
 import com.ec.untilitario.MailerClass;
 import com.ec.untilitario.XAdESBESSignature;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.RespuestaSolicitud;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
@@ -294,6 +293,9 @@ public class ListaGuia {
     @NotifyChange({"lstGuiaRemision"})
     public void autorizarSRI(@BindingParam("valor") Guiaremision valor)
                 throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                     + File.separator + new Date().getYear()
@@ -382,7 +384,7 @@ public class ListaGuia {
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
-            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
 //                try {
 //                    Thread.sleep(1000);
 //                } catch (InterruptedException ex) {
@@ -391,6 +393,9 @@ public class ListaGuia {
                 try {
 
                     RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante,amb);
+                    if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                        return;
+                    }
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -456,20 +461,20 @@ public class ListaGuia {
                         }
 
                     }
-                } catch (RespuestaAutorizacionException ex) {
+                } catch (Exception ex) {
                     Logger.getLogger(ListaGuia.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
-                String smsInfo = resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getInformacionAdicional();
+                String smsInfo = AutorizarDocumentos.mensajesRecepcion(resSolicitud);
                 ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                 valor.setEstadosri(resSolicitud.getEstado());
-                valor.setMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                valor.setMensajesri(smsInfo);
 
                 servicioGuia.modificar(valor);
             }
         } else {
 
-            valor.setMensajesri(resSolicitud.getEstado());
+            valor.setMensajesri(resSolicitud != null && resSolicitud.getEstado() != null ? resSolicitud.getEstado() : "SIN RESPUESTA SRI");
             servicioGuia.modificar(valor);
         }
 
@@ -479,6 +484,9 @@ public class ListaGuia {
     @NotifyChange({"lstGuiaRemision"})
     public void reenviarSRI(@BindingParam("valor") Guiaremision valor)
                 throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                     + File.separator + new Date().getYear()
@@ -571,7 +579,7 @@ public class ListaGuia {
 //        if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
 //            // Autorizacion autorizacion = null;
 //
-//            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+//            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
         try {
             Thread.sleep(1000);
         } catch (InterruptedException ex) {
@@ -580,6 +588,9 @@ public class ListaGuia {
         try {
 
             RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante,amb);
+            if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                return;
+            }
             for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                 FileOutputStream nuevo = null;
 
@@ -647,7 +658,7 @@ public class ListaGuia {
 
             }
             consultarFacturaFecha();
-        } catch (RespuestaAutorizacionException ex) {
+        } catch (Exception ex) {
             Logger.getLogger(ListaGuia.class.getName()).log(Level.SEVERE, null, ex);
         }
 

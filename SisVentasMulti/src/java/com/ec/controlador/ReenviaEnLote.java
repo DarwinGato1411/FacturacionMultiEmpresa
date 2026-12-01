@@ -17,7 +17,6 @@ import com.ec.untilitario.AutorizarDocumentos;
 import com.ec.untilitario.MailerClass;
 import com.ec.untilitario.ParametroLote;
 import com.ec.untilitario.XAdESBESSignature;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
 import java.io.File;
@@ -95,7 +94,11 @@ public class ReenviaEnLote {
 
         List<Factura> listaFacturasPendiente = servicioFactura.findBetweenDevueltaPorReenviarSRI(inicio, fin,amb);
         for (Factura factura : listaFacturasPendiente) {
-            reenviarSRI(factura);
+            try {
+                reenviarSRI(factura);
+            } catch (Exception e) {
+                Logger.getLogger(ReenviaEnLote.class.getName()).log(Level.SEVERE, "Error al reenviar lote " + factura.getFacNumeroText(), e);
+            }
         }
 
         wAutoLote.detach();
@@ -104,6 +107,9 @@ public class ReenviaEnLote {
 
     public void reenviarSRI(@BindingParam("valor") Factura valor)
                 throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (AutorizarDocumentos.yaAutorizada(valor)) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                     + File.separator + new Date().getYear()
@@ -201,6 +207,9 @@ try {
         try {
 
             RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante,amb);
+            if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                return;
+            }
             for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                 FileOutputStream nuevo = null;
 
@@ -269,7 +278,7 @@ try {
                 }
 
             }
-        } catch (RespuestaAutorizacionException ex) {
+        } catch (Exception ex) {
             Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
         }
 

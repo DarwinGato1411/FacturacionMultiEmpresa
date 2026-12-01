@@ -1,0 +1,147 @@
+/* Menú Geovanna: no recortar submenús ni forzar navy sobre el popup ZK */
+.z-north,
+.z-north-body,
+.z-north-noborder,
+.banner,
+.wrapper_menu,
+.z-menubar,
+.z-menubar-hor {
+  overflow: visible !important;
+}
+
+.banner {
+  background: #122536 !important;
+  color: #ffffff !important;
+}
+
+.banner .banner-top,
+.banner > .z-div.banner-top {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 52px;
+  padding: 4px 16px 4px 12px;
+  box-sizing: border-box;
+  float: none !important;
+}
+
+.banner .banner-top-logo,
+.banner .banner-top-utils {
+  float: none !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto;
+}
+
+.banner .banner-top-utils {
+  margin-left: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  min-width: 0;
+}
+
+.banner .logo_defact,
+.banner .z-image.logo_defact,
+.banner img.logo_defact {
+  display: block !important;
+  height: 42px !important;
+  width: auto !important;
+  max-width: 220px !important;
+  object-fit: contain !important;
+}
+
+.banner .banner-top .z-toolbar,
+.banner .banner-top .z-toolbar-end {
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  height: auto !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  white-space: nowrap;
+}
+
+.banner .banner-top .z-toolbarbutton,
+.banner .banner-top .z-toolbarbutton-content,
+.banner .banner-top .z-toolbarbutton-cnt,
+.banner .banner-top .labelNuevo,
+.banner .banner-top .z-label {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 none !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.banner .banner-top .z-toolbarbutton:hover,
+.banner .banner-top .z-toolbarbutton-over,
+.banner .banner-top .z-toolbarbutton-over .z-toolbarbutton-cnt {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.banner .banner-top a.logout,
+.banner .banner-top a.labelLogout,
+.banner .banner-top .logout,
+.banner .banner-top .labelLogout,
+.banner .banner-top .logout span,
+.banner .banner-top .icon_exit,
+.banner .banner-top .logout .z-label {
+  color: #ff3b30 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.z-menubar,
+.z-menubar-hor {
+  background: #2b6b9e !important;
+  border: none !important;
+}
+
+.banner .z-menu-text,
+.banner .z-menu-btn,
+.banner .z-menu-cnt,
+.banner .z-menu-inner-m .z-menu-btn,
+.banner .menu_child {
+  color: #ffffff !important;
+}
+
+.z-menupopup,
+.z-menupopup-cnt,
+.z-menupopup-outer {
+  overflow: visible !important;
+  z-index: 5000 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+.z-menupopup .z-menuitem,
+.z-menupopup .z-menu,
+.z-menupopup td,
+.z-menupopup .z-menuitem-inner,
+.z-menupopup .z-menuitem-inner-l,
+.z-menupopup .z-menuitem-inner-m,
+.z-menupopup .z-menuitem-inner-r,
+.z-menupopup .z-menuitem-btn,
+.z-menupopup .z-menuitem-content,
+.z-menupopup .z-menuitem-cnt {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #122536 !important;
+}
+
+.z-menupopup .z-menuitem-over,
+.z-menupopup .z-menuitem:hover,
+.z-menupopup .z-menuitem-over td,
+.z-menupopup .z-menuitem-over .z-menuitem-btn,
+.z-menupopup .z-menuitem-over .z-menuitem-content {
+  background: #e6eef3 !important;
+  color: #122536 !important;
+}

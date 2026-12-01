@@ -17,7 +17,6 @@ import com.ec.untilitario.ArchivoUtils;
 import com.ec.untilitario.AutorizarDocumentos;
 import com.ec.untilitario.MailerClass;
 import com.ec.untilitario.XAdESBESSignature;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.RespuestaSolicitud;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
@@ -168,6 +167,9 @@ public class ListaRetenciones {
     @NotifyChange({"listaRetencionCompras"})
     public void autorizarSRI(@BindingParam("valor") RetencionCompra valor)
             throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getDrcEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getDrcEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                 + File.separator + new Date().getYear()
@@ -255,7 +257,7 @@ public class ListaRetenciones {
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
-            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException ex) {
@@ -264,6 +266,9 @@ public class ListaRetenciones {
                 try {
 
                     RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+                    if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                        return;
+                    }
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -341,15 +346,15 @@ public class ListaRetenciones {
                         }
 
                     }
-                } catch (RespuestaAutorizacionException ex) {
+                } catch (Exception ex) {
                     Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    String smsInfo = resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getInformacionAdicional();
+                    String smsInfo = AutorizarDocumentos.mensajesRecepcion(resSolicitud);
                     ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                     valor.setDrcEstadosri(resSolicitud.getEstado());
-                    valor.setDrcMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                    valor.setDrcMensajesri(smsInfo);
                     valor.setRcoMsmInfoSri(smsInfo);
                     servicioRetencionCompra.modificar(valor);
                 } catch (Exception e) {
@@ -358,7 +363,7 @@ public class ListaRetenciones {
                 }
             }
         } else {
-            valor.setDrcMensajesri(resSolicitud.getEstado());
+            valor.setDrcMensajesri(resSolicitud != null && resSolicitud.getEstado() != null ? resSolicitud.getEstado() : "SIN RESPUESTA SRI");
             // valor.setDrcMensajesri("SRI NO ENVIA LA RESPUESTA DE LA SOLICITUD DEVUELVE NULO");
             servicioRetencionCompra.modificar(valor);
         }
@@ -370,6 +375,9 @@ public class ListaRetenciones {
     @NotifyChange({"listaRetencionCompras"})
     public void reenviarSri(@BindingParam("valor") RetencionCompra valor)
             throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getDrcEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getDrcEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                 + File.separator + new Date().getYear()
@@ -457,6 +465,9 @@ public class ListaRetenciones {
         try {
 
             RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+            if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                return;
+            }
             for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                 FileOutputStream nuevo = null;
 
@@ -532,7 +543,7 @@ public class ListaRetenciones {
                 }
 
             }
-        } catch (RespuestaAutorizacionException ex) {
+        } catch (Exception ex) {
             Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
             valor.setRcoMsmInfoSri(ex.getMessage());
             servicioRetencionCompra.modificar(valor);

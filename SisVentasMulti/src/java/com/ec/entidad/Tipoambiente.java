@@ -215,9 +215,20 @@ public class Tipoambiente implements Serializable {
     private String amComprobanteImprime;
     @Column(name = "am_rimpe_popular")
     private Boolean amRimpePopular;
-    
+    @Column(name = "am_parqueadero")
+    private Boolean amParqueadero;
+     @Column(name = "am_cierre_caja")
+    private Boolean amCierreCaja;
+
+    @Column(name = "am_envio_activado")
+    private Boolean amEnvioActivado;
+
+    @Column(name = "am_ruc_proveedor")
+    private String amRucProveedor;
     @Column(name = "activar_certificado")
     private Boolean activarCertificado;
+//    @Column(name = "am_entidad_financiera")
+//    private String amEntidadFinanciera;
 
     public Tipoambiente() {
     }
@@ -764,6 +775,42 @@ public class Tipoambiente implements Serializable {
         this.amRimpePopular = amRimpePopular;
     }
 
+    public Boolean getAmParqueadero() {
+        return amParqueadero == null ? Boolean.FALSE : amParqueadero;
+    }
+
+    public void setAmParqueadero(Boolean amParqueadero) {
+        this.amParqueadero = amParqueadero;
+    }
+
+    public Boolean getAmCierreCaja() {
+        return amCierreCaja==null?Boolean.FALSE:amCierreCaja;
+    }
+
+    public void setAmCierreCaja(Boolean amCierreCaja) {
+        this.amCierreCaja = amCierreCaja;
+    }
+
+    public Boolean getAmEnvioActivado() {
+        return Boolean.TRUE.equals(amEnvioActivado);
+    }
+
+    public void setAmEnvioActivado(Boolean amEnvioActivado) {
+        this.amEnvioActivado = Boolean.TRUE.equals(amEnvioActivado);
+    }
+
+    public boolean isEnvioSriActivado() {
+        return Boolean.TRUE.equals(amEnvioActivado);
+    }
+
+    public String getAmRucProveedor() {
+        return amRucProveedor;
+    }
+
+    public void setAmRucProveedor(String amRucProveedor) {
+        this.amRucProveedor = amRucProveedor;
+    }
+
     public Boolean getActivarCertificado() {
         return activarCertificado==null?Boolean.FALSE:activarCertificado;
     }
@@ -771,5 +818,13 @@ public class Tipoambiente implements Serializable {
     public void setActivarCertificado(Boolean activarCertificado) {
         this.activarCertificado = activarCertificado;
     }
+
+//    public String getAmEntidadFinanciera() {
+//        return amEntidadFinanciera == null || amEntidadFinanciera.isEmpty() ? "PICHINCHA" : amEntidadFinanciera;
+//    }
+//
+//    public void setAmEntidadFinanciera(String amEntidadFinanciera) {
+//        this.amEntidadFinanciera = amEntidadFinanciera;
+//    }
 
 }

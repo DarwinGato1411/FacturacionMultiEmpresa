@@ -19,7 +19,6 @@ import com.ec.untilitario.ArchivoUtils;
 import com.ec.untilitario.AutorizarDocumentos;
 import com.ec.untilitario.MailerClass;
 import com.ec.untilitario.XAdESBESSignature;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.RespuestaSolicitud;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
@@ -295,6 +294,9 @@ public class ListaNC {
     @NotifyChange({"lstCreditoDebitos"})
     public void autorizarSRI(@BindingParam("valor") NotaCreditoDebito valor)
             throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                 + File.separator + new Date().getYear()
@@ -385,7 +387,7 @@ public class ListaNC {
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
-            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
 //                try {
 //                    Thread.sleep(1000);
 //                } catch (InterruptedException ex) {
@@ -394,6 +396,9 @@ public class ListaNC {
                 try {
 
                     RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+                    if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                        return;
+                    }
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -462,21 +467,21 @@ public class ListaNC {
                         }
 
                     }
-                } catch (RespuestaAutorizacionException ex) {
+                } catch (Exception ex) {
                     Logger.getLogger(ListaNC.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
-                String smsInfo = resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getInformacionAdicional();
+                String smsInfo = AutorizarDocumentos.mensajesRecepcion(resSolicitud);
                 ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                 valor.setEstadosri(resSolicitud.getEstado());
-                valor.setMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                valor.setMensajesri(smsInfo);
 
                 servicioNotaCredito.modificar(valor);
             }
         } else {
-            String smsInfo = resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getInformacionAdicional();
+            String smsInfo = AutorizarDocumentos.mensajesRecepcion(resSolicitud);
             valor.setDetalleSri(smsInfo);
-            valor.setMensajesri(resSolicitud.getEstado());
+            valor.setMensajesri(resSolicitud != null && resSolicitud.getEstado() != null ? resSolicitud.getEstado() : "SIN RESPUESTA SRI");
             servicioNotaCredito.modificar(valor);
         }
 
@@ -486,6 +491,9 @@ public class ListaNC {
     @NotifyChange({"lstCreditoDebitos"})
     public void reenviarSRI(@BindingParam("valor") NotaCreditoDebito valor)
             throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (valor.getEstadosri() != null && "AUTORIZADO".equalsIgnoreCase(valor.getEstadosri().trim())) {
+            return;
+        }
 
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                 + File.separator + new Date().getYear()
@@ -573,7 +581,7 @@ public class ListaNC {
 //        if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
 //            // Autorizacion autorizacion = null;
 //
-//            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+//            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
         try {
             Thread.sleep(1000);
         } catch (InterruptedException ex) {
@@ -582,6 +590,9 @@ public class ListaNC {
         try {
 
             RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+            if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                return;
+            }
             for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                 FileOutputStream nuevo = null;
 
@@ -652,7 +663,7 @@ public class ListaNC {
 
             }
             consultarFacturaFecha();
-        } catch (RespuestaAutorizacionException ex) {
+        } catch (Exception ex) {
             Logger.getLogger(ListaNC.class.getName()).log(Level.SEVERE, null, ex);
         }
 

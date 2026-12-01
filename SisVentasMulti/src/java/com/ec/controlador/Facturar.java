@@ -54,7 +54,6 @@ import com.ec.untilitario.ParamFactura;
 import com.ec.untilitario.TotalKardex;
 import com.ec.untilitario.Verificaciones;
 import com.ec.untilitario.XAdESBESSignature;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.RespuestaSolicitud;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
@@ -74,6 +73,7 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -228,6 +228,10 @@ public class Facturar extends SelectorComposer<Component> {
     //cambio
     private BigDecimal cobro = BigDecimal.ZERO;
     private BigDecimal cambio = BigDecimal.ZERO;
+    private BigDecimal valorComprobante = BigDecimal.ZERO;
+    private List<String> listaBancos = Arrays.asList(
+            "PICHINCHA", "PRODUBANCO", "GUAYAQUIL", "PACIFICO",
+            "POLICIA NACIONAL", "PROCREDIT", "INTERNACIONAL", "OTROS");
     private BigDecimal saldoFacturas = BigDecimal.ZERO;
     private BigDecimal subsidioTotal = BigDecimal.ZERO;
 
@@ -317,6 +321,8 @@ public class Facturar extends SelectorComposer<Component> {
     private BigDecimal subTotalCotizacion15 = BigDecimal.ZERO;
 //       private BigDecimal totalDescuento = BigDecimal.ZERO;
 
+    private Integer numerofactReenvio = 0;
+
     @AfterCompose
     public void afterCompose(@ExecutionArgParam("valor") ParamFactura valor, @ContextParam(ContextType.VIEW) Component view) {
         Selectors.wireComponents(view, this, false);
@@ -347,6 +353,9 @@ public class Facturar extends SelectorComposer<Component> {
             System.out.println("idFactuta " + idFactuta);
             recuperFactura();
 
+        }
+        if (factura.getEntidadFinanciera() == null || factura.getEntidadFinanciera().isEmpty()) {
+            factura.setEntidadFinanciera("PICHINCHA");
         }
         parametrizar = servicioParametrizar.FindALlParametrizar();
         DESCUENTOGENERAL = parametrizar.getParDescuentoGeneral();
@@ -420,6 +429,14 @@ public class Facturar extends SelectorComposer<Component> {
         PATH_BASE = amb.getAmDirBaseArchivos() + File.separator
                 + amb.getAmDirXml();
         partida = amb.getAmDireccionMatriz();
+
+        //VERIFICA SI TIENE ALGUNA FACTURA POR REENVIAR AL SRI
+        try {
+            List<Factura> listReenvio = servicioFactura.findDevueltaPorReenviarSRI(amb);
+            numerofactReenvio = listReenvio != null ? listReenvio.size() : 0;
+        } catch (Exception e) {
+            numerofactReenvio = 0;
+        }
 
     }
 // </editor-fold>
@@ -2232,6 +2249,7 @@ public class Facturar extends SelectorComposer<Component> {
 
             factura.setFacIva(ivaCotizacion);
             factura.setFacTotal(valorTotalCotizacion);
+            aplicarEfectivoDesdeComprobante(factura.getValorComprobante());
 
             // si esta pagada coloca el saldo en cero
             factura.setFacSaldoAmortizado(estdoFactura.equals("PA") ? BigDecimal.ZERO : valorTotalCotizacion);
@@ -2289,6 +2307,10 @@ public class Facturar extends SelectorComposer<Component> {
                         facturaNueva.setFacIva(ivaCotizacion);
 
                         facturaNueva.setFacTotal(valorTotalCotizacion);
+                        facturaNueva.setNumComprobante(factura.getNumComprobante());
+                        facturaNueva.setEntidadFinanciera(factura.getEntidadFinanciera());
+                        facturaNueva.setValorComprobante(factura.getValorComprobante());
+                        facturaNueva.setValorEfectivo(factura.getValorEfectivo());
                         facturaNueva.setFacDescuento(totalDescuento);
                         facturaNueva.setFacCodIce("3");
                         facturaNueva.setFacCodIva("2");
@@ -2817,6 +2839,70 @@ public class Facturar extends SelectorComposer<Component> {
     public void calcularCambio() {
         cambio = cobro.add(valorTotalCotizacion.negate());
         cambio.setScale(2, RoundingMode.FLOOR);
+    }
+
+    @Command
+    @NotifyChange({"factura", "factura.valorComprobante", "factura.valorEfectivo"})
+    public void copiarTotalValorComprobante() {
+        if (factura == null) {
+            return;
+        }
+        String numero = factura.getNumComprobante();
+        if (numero != null) {
+            numero = numero.toUpperCase().trim();
+            factura.setNumComprobante(numero);
+        }
+        if (numero != null && !numero.isEmpty()) {
+            BigDecimal total = valorTotalCotizacion == null ? BigDecimal.ZERO : valorTotalCotizacion;
+            factura.setValorComprobante(total);
+            valorComprobante = total;
+            aplicarEfectivoDesdeComprobante(total);
+        }
+    }
+
+    @Command
+    @NotifyChange({"factura", "factura.valorComprobante", "factura.valorEfectivo"})
+    public void aplicarValorComprobanteEfectivo() {
+        if (factura == null) {
+            return;
+        }
+        BigDecimal total = valorTotalCotizacion == null ? BigDecimal.ZERO : valorTotalCotizacion;
+        BigDecimal valorComp = factura.getValorComprobante() == null ? BigDecimal.ZERO : factura.getValorComprobante();
+        if (valorComp.compareTo(total) > 0) {
+            factura.setValorComprobante(total);
+            valorComprobante = total;
+            valorComp = total;
+            Clients.showNotification("El valor del comprobante no puede ser mayor al total",
+                    Clients.NOTIFICATION_TYPE_ERROR, null, "middle_center", 4000, true);
+        }
+        aplicarEfectivoDesdeComprobante(valorComp);
+    }
+
+    private void aplicarEfectivoDesdeComprobante(BigDecimal valorComp) {
+        if (factura == null) {
+            return;
+        }
+        BigDecimal total = valorTotalCotizacion == null ? BigDecimal.ZERO : valorTotalCotizacion;
+        BigDecimal comprobante = valorComp == null ? BigDecimal.ZERO : valorComp;
+        BigDecimal efectivo = ArchivoUtils.redondearDecimales(total.subtract(comprobante), 2);
+        if (efectivo.compareTo(BigDecimal.ZERO) < 0) {
+            efectivo = BigDecimal.ZERO;
+        }
+        factura.setValorEfectivo(efectivo);
+        factura.setValorComprobante(comprobante);
+        valorComprobante = comprobante;
+    }
+
+    public BigDecimal getValorComprobante() {
+        return valorComprobante;
+    }
+
+    public List<String> getListaBancos() {
+        return listaBancos;
+    }
+
+    public void setValorComprobante(BigDecimal valorComprobante) {
+        this.valorComprobante = valorComprobante;
     }
 
     public Integer getNumeroProforma() {
@@ -3539,8 +3625,19 @@ public class Facturar extends SelectorComposer<Component> {
     public void setSubTotalCotizacion15(BigDecimal subTotalCotizacion15) {
         this.subTotalCotizacion15 = subTotalCotizacion15;
     }
+
+    public Integer getNumerofactReenvio() {
+        return numerofactReenvio;
+    }
+
+    public void setNumerofactReenvio(Integer numerofactReenvio) {
+        this.numerofactReenvio = numerofactReenvio;
+    }
     
       private void autorizarFacturasSRI(Factura valor) throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (AutorizarDocumentos.yaAutorizada(valor)) {
+            return;
+        }
 
         SimpleDateFormat sm = new SimpleDateFormat("yyy-MM-dd HH:mm:ss");
         SimpleDateFormat smAut = new SimpleDateFormat("yyy-MM-dd HH:mm:ss");
@@ -3633,7 +3730,7 @@ public class Facturar extends SelectorComposer<Component> {
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
-            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
 //                try {
 //                    Thread.sleep(1000);
 //                } catch (InterruptedException ex) {
@@ -3642,6 +3739,9 @@ public class Facturar extends SelectorComposer<Component> {
                 try {
 
                     RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+                    if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                        return;
+                    }
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -3742,26 +3842,29 @@ public class Facturar extends SelectorComposer<Component> {
                         }
 
                     }
-                } catch (RespuestaAutorizacionException ex) {
-                    Clients.showNotification("RespuestaAutorizacionException> Error del servicio del SRI ", Clients.NOTIFICATION_TYPE_ERROR, null, "middle_center", 3000, true);
+                } catch (Exception ex) {
+                    Clients.showNotification("Servicio del SRI fuera de linea, refresque la pantalla y vuelva a intentar", Clients.NOTIFICATION_TYPE_ERROR, null, "middle_center", 5000, true);
                     Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
-                String smsInfo = resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getInformacionAdicional();
+                String smsInfo = AutorizarDocumentos.mensajesRecepcion(resSolicitud);
                 ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                 valor.setEstadosri(resSolicitud.getEstado());
-                valor.setMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                valor.setMensajesri(smsInfo);
                 valor.setFacMsmInfoSri(smsInfo);
                 servicioFactura.modificar(valor);
             }
         } else {
 
-            valor.setMensajesri(resSolicitud.getEstado());
+            valor.setMensajesri(resSolicitud != null && resSolicitud.getEstado() != null ? resSolicitud.getEstado() : "SIN RESPUESTA SRI");
             servicioFactura.modificar(valor);
         }
     }
 
     private void reenviarFactura(Factura valor) throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (AutorizarDocumentos.yaAutorizada(valor)) {
+            return;
+        }
         SimpleDateFormat sm = new SimpleDateFormat("yyy-MM-dd");
         String folderGenerados = PATH_BASE + File.separator + amb.getAmGenerados()
                 + File.separator + new Date().getYear()
@@ -3849,7 +3952,7 @@ public class Facturar extends SelectorComposer<Component> {
 //        if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
 //            // Autorizacion autorizacion = null;
 //
-//            if (resSolicitud.getEstado().equals("RECIBIDA")) {
+//            if ("RECIBIDA".equals(resSolicitud.getEstado())) {
         try {
             Thread.sleep(1000);
         } catch (InterruptedException ex) {
@@ -3858,6 +3961,9 @@ public class Facturar extends SelectorComposer<Component> {
         try {
 
             RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+            if (!AutorizarDocumentos.tieneAutorizaciones(resComprobante)) {
+                return;
+            }
             for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                 FileOutputStream nuevo = null;
 
@@ -3927,7 +4033,7 @@ public class Facturar extends SelectorComposer<Component> {
                 }
 
             }
-        } catch (RespuestaAutorizacionException ex) {
+        } catch (Exception ex) {
             Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
         }
 

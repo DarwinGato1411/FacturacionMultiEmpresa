@@ -254,6 +254,17 @@ public class Factura implements Serializable {
     private BigDecimal facSubt15;
     @Column(name = "fac_iva_15")
     private BigDecimal facIva15;
+    @Column(name = "num_comprobante")
+    private String numComprobante;
+    @Column(name = "entidad_financiera")
+    private String entidadFinanciera;
+    @Column(name = "valor_comprobante")
+    private BigDecimal valorComprobante;
+    @Column(name = "valor_efectivo")
+    private BigDecimal valorEfectivo;
+    
+     @Column(name = "fac_num_documento")
+    private String facNumDocumento;
     
 
     public Factura() {
@@ -899,6 +910,46 @@ public class Factura implements Serializable {
 
     public void setFacIva15(BigDecimal facIva15) {
         this.facIva15 = facIva15;
+    }
+
+    public String getNumComprobante() {
+        return numComprobante == null ? "" : numComprobante;
+    }
+
+    public void setNumComprobante(String numComprobante) {
+        this.numComprobante = numComprobante;
+    }
+
+    public String getEntidadFinanciera() {
+        return entidadFinanciera == null ? "" : entidadFinanciera;
+    }
+
+    public void setEntidadFinanciera(String entidadFinanciera) {
+        this.entidadFinanciera = entidadFinanciera;
+    }
+
+    public BigDecimal getValorComprobante() {
+        return valorComprobante == null ? BigDecimal.ZERO : valorComprobante;
+    }
+
+    public void setValorComprobante(BigDecimal valorComprobante) {
+        this.valorComprobante = valorComprobante;
+    }
+
+    public BigDecimal getValorEfectivo() {
+        return valorEfectivo == null ? BigDecimal.ZERO : valorEfectivo;
+    }
+
+    public void setValorEfectivo(BigDecimal valorEfectivo) {
+        this.valorEfectivo = valorEfectivo;
+    }
+
+    public String getFacNumDocumento() {
+        return facNumDocumento;
+    }
+
+    public void setFacNumDocumento(String facNumDocumento) {
+        this.facNumDocumento = facNumDocumento;
     }
 
 }

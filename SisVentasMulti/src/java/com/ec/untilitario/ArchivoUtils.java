@@ -94,80 +94,75 @@ import okhttp3.tls.HandshakeCertificates;
 public class ArchivoUtils {
 
     static final String certGestDoc = "-----BEGIN CERTIFICATE-----\n"
-            + "MIIGQDCCBSigAwIBAgIQVki3e1buTq5ZzIKsz3j3oDANBgkqhkiG9w0BAQsFADBM\n"
-            + "MQswCQYDVQQGEwJMVjENMAsGA1UEBxMEUmlnYTERMA8GA1UEChMIR29HZXRTU0wx\n"
-            + "GzAZBgNVBAMTEkdvR2V0U1NMIFJTQSBEViBDQTAeFw0yNTA1MjIwMDAwMDBaFw0y\n"
-            + "NjA1MDMyMzU5NTlaMCUxIzAhBgNVBAMMGiouZ2VzdGlvbmRvY3VtZW50YWwuZ29i\n"
-            + "LmVjMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0QxPvmhtStV0PxwB\n"
-            + "xRJFxnE6bv3XZm7b9XfOHyI+6CZwtH69YA1ajj4xuex7I2mArRvilA52EcVj9Jm8\n"
-            + "Y9FE+F56n9b28HYT8vh0MldpXJF/PciLRcwDJyinRX5qrLz088LSVhY4Btkcfo+Y\n"
-            + "rlveIy0Kp2PP8JIwVgTNQTezHhHjVAiKfu/HDacd/6j9PWUFfVQ3vqcudUgtnqBM\n"
-            + "TuEagXYl9hp5MK6VaSdkZFBqZSrhtwYGIQuKUJIZV+AjC+6I7iolQ+GfJcXFy74S\n"
-            + "/GXllkLIl/wsiTR2fGQCGdscmpqUL8gHQ4SShSYPVj0Fz0BgCM2dkEicWiB50+rU\n"
-            + "tzpBJQIDAQABo4IDQzCCAz8wHwYDVR0jBBgwFoAU+ftQxItnu2dk/oMhpqnOP1WE\n"
-            + "k5kwHQYDVR0OBBYEFEufHEbmui4qMHEaoRIfs+Sz7ZkfMA4GA1UdDwEB/wQEAwIF\n"
-            + "oDAMBgNVHRMBAf8EAjAAMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjBL\n"
-            + "BgNVHSAERDBCMDYGCysGAQQBsjEBAgJAMCcwJQYIKwYBBQUHAgEWGWh0dHBzOi8v\n"
-            + "Y3BzLnVzZXJ0cnVzdC5jb20wCAYGZ4EMAQIBMD0GA1UdHwQ2MDQwMqAwoC6GLGh0\n"
-            + "dHA6Ly9jcmwudXNlcnRydXN0LmNvbS9Hb0dldFNTTFJTQURWQ0EuY3JsMG8GCCsG\n"
-            + "AQUFBwEBBGMwYTA4BggrBgEFBQcwAoYsaHR0cDovL2NydC51c2VydHJ1c3QuY29t\n"
-            + "L0dvR2V0U1NMUlNBRFZDQS5jcnQwJQYIKwYBBQUHMAGGGWh0dHA6Ly9vY3NwLnVz\n"
-            + "ZXJ0cnVzdC5jb20wPwYDVR0RBDgwNoIaKi5nZXN0aW9uZG9jdW1lbnRhbC5nb2Iu\n"
-            + "ZWOCGGdlc3Rpb25kb2N1bWVudGFsLmdvYi5lYzCCAYAGCisGAQQB1nkCBAIEggFw\n"
-            + "BIIBbAFqAHcAlpdkv1VYl633Q4doNwhCd+nwOtX2pPM2bkakPw/KqcYAAAGW+KhD\n"
-            + "uAAABAMASDBGAiEAobFYf4s7QRgSo8tKMcecW+XTc7V+0N5nysqOQCDktSECIQDC\n"
-            + "/JatbrksmjOfsZS89G7XB0JWRPzQeNzB4l7TXfMmtAB2ABmG1Mcoqm/+ugNveCpN\n"
-            + "AZGqzi1yMQ+uzl1wQS0lTMfUAAABlvioQ5gAAAQDAEcwRQIgK8oU3AjmkXbs19T2\n"
-            + "KCyxEGDlfI4tYR0lOqUDR82oWtICIQDOnISqu4ZUFGHKFHq2Tpdk/x9+YrKLiIR3\n"
-            + "44P163UqtAB3AA5XlLzzrqk+MxssmQez95Dfm8I9cTIl3SGpJaxhxU4hAAABlvio\n"
-            + "Q88AAAQDAEgwRgIhAOpQBJHxU5Ekb8XHVjDtGcp4SfZKcUFFFRVofUH0mUcZAiEA\n"
-            + "/3UxFyERJCjl1CFYW9R8kEBmwmXTKFoflYSiCMdciDYwDQYJKoZIhvcNAQELBQAD\n"
-            + "ggEBAFpVCid5EJpjt+SFUik6I433Iy9IP698w1IDOChWZKDzKsnIBzlo9Njl66yT\n"
-            + "Mzw6Y4BQU56UC9KB7p6gh88Sgb6SdBgZ8uSXcIHBVzgDKJ7jHVamPEcWrWGOIHDe\n"
-            + "u/T12Qu47dq98dcOrsEu89GrJA9RzYtuEqn3N6w0KSOhqX42Cjf8AeDmFmLFYIQL\n"
-            + "JEjM//VzYUnclOTbKqBnj3xl9iH2e/U/uimx0Up3qiVbiGLS57OYinI5YQ12G9kI\n"
-            + "mLqhtFcX7roWCtqzvr0jwCYjg5IfYouQwlyRlz0NclqO5Yxu9MoQIa7tZq1lucKp\n"
-            + "ujSKzfd5RrKuTce856Lcs8FcB0E=\n"
+            + "MIIGOjCCBKKgAwIBAgIQQmh0XByLWGzlMaPCNl4BvzANBgkqhkiG9w0BAQsFADBD\n"
+            + "MQswCQYDVQQGEwJMVjERMA8GA1UEChMIR29HZXRTU0wxITAfBgNVBAMTGEdvR2V0\n"
+            + "U1NMIFJTQSBEViBTU0wgQ0EgMjAeFw0yNjEwMTkwMDAwMDBaFw0yNzA1MDUyMzU5\n"
+            + "NTlaMCUxIzAhBgNVBAMMGiouZ2VzdGlvbmRvY3VtZW50YWwuZ29iLmVjMIIBIjAN\n"
+            + "BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtgyMJrRsKqjlGcdAxlf1ol0rYAL0\n"
+            + "O9jIKLA06/tQ0UWi3eRMifcFeNUZ7hhqSCV+0mc+TV2bXYNfwzUq30X2tleAA6xu\n"
+            + "PbFWgInhZsMh5ZomNASgDSvuaPy1fHBmaOr6bddUlI7TTKEBv1sGdS+x3mjRK22v\n"
+            + "sEkLyvdk6YwSnOAZ7UgX67Xk0sL+xQEVcz5nCh/uASl+5nanE22xR9VJQeBWMFK6\n"
+            + "xU2jjkMr+MpBXGmhAWYF0vlHH3Xql6tgJ6qABFKaSM+lZ0gr2fJxY8zPTzwQ6xfk\n"
+            + "EBg5BVzmaTtcfIt2FVIJggkLVLQXknasdNPjBlu2IulBg5yksXs/9I+PVwIDAQAB\n"
+            + "o4ICxjCCAsIwHwYDVR0jBBgwFoAUojmU2Cewjgr46OoaN33rwuF3qY0wHQYDVR0O\n"
+            + "BBYEFGivZ1uNtS1V6dZJpFU772nDYIU+MA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMB\n"
+            + "Af8EAjAAMBMGA1UdJQQMMAoGCCsGAQUFBwMBMBMGA1UdIAQMMAowCAYGZ4EMAQIB\n"
+            + "MG8GCCsGAQUFBwEBBGMwYTA6BggrBgEFBQcwAoYuaHR0cDovL2NydC5zZWN0aWdv\n"
+            + "LmNvbS9Hb0dldFNTTFJTQURWU1NMQ0EyLmNydDAjBggrBgEFBQcwAYYXaHR0cDov\n"
+            + "L29jc3Auc2VjdGlnby5jb20wPwYDVR0RBDgwNoIaKi5nZXN0aW9uZG9jdW1lbnRh\n"
+            + "bC5nb2IuZWOCGGdlc3Rpb25kb2N1bWVudGFsLmdvYi5lYzCCAYQGCisGAQQB1nkC\n"
+            + "BAIEggF0BIIBcAFuAHUATGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYA\n"
+            + "AAGhVMhY5gAABAMARjBEAiBjNmHd59AjK73E+6gb1AbCSCu+5vt+g3ULEFzmXzR6\n"
+            + "5QIgFSs8wbSvTkP8xugtQle4C1031EG790HJw/Juu6eQjQMAdQDW1Y2p0BdT82pK\n"
+            + "oMdXSQKv68fcLNOM2fdkyAyJGR6fAgAAAaFUyFjgAAAEAwBGMEQCIDi/SDFcJldr\n"
+            + "ZKqHTNFe0RlCay/VOQQ9Ept4rMd1ygetAiB2mtTM8xKBBlWlgEQCYLKY2DMHFZz2\n"
+            + "pR6cmViJgrKC9AB+AI7KRwus3mrzogawpHqEt0b+H8a/lT4l5ptO5AJI88boAAAB\n"
+            + "oVTIXYsACAAABQAoZVWGBAMARzBFAiAzPIS8GaLRPxIE0xQrFhAsw4QhdK42B9aR\n"
+            + "VftQ1VTt5wIhAJ7jG+H8eS+MSINmDkPfhpd6kKUpDCzsrWVg8KK2xGP7MA0GCSqG\n"
+            + "SIb3DQEBCwUAA4IBgQA4RF04InYD/Oe2GNHgLd413GmygH+Bf8+8X42SLmLtaith\n"
+            + "51zTsRWf3L+dRnhw5IaMNs57Py7Jz5YmEDgUUtkCAdcrRmRiXCeXyKshWiE9oJ7v\n"
+            + "0xfhi5YDDijJwSFR3FnWiOZNfkBnQROyy0x6eKKKbVUjEffw6mLCkW1ZSDx/7ply\n"
+            + "TWirbdTY6/2KSNqSbvjITzqUvXGS50Vusj697ibd/SZJ/KBtyKMciSMMopn/Z2G+\n"
+            + "goQZwAKeX1ZcMslGDYTEvRm4+soPaPJFM6nopdC00w8P9uqOkkwDBrw6Y2t2ToAH\n"
+            + "DpMy2txIRNcetE7Yopzjcu49PpElygYdULKNd9MN5L7NJwYHijo8Tki26rHdAJs1\n"
+            + "FnDEsv/6EtkOnMtRuYwgKqrerSarXJTmARp81R8kudeLiVbv+unKCgolhcG6DAfF\n"
+            + "ffNBNKO5rs2xxooOmKpxo+qyueBBqXi0z3fonh+URMYLCDT8PE7VGMt7RtEY624C\n"
+            + "qbWG9B552NpzPD8t5L8=\n"
             + "-----END CERTIFICATE-----";
 
     static final String certSRI = "-----BEGIN CERTIFICATE-----\n"
-            + "MIIG7DCCBdSgAwIBAgIQDq1uovBFe87I1sEjFGd/rTANBgkqhkiG9w0BAQsFADBZ\n"
+            + "MIIF9zCCBN+gAwIBAgIQCo9GhDNKQJ3LjbgSftNDFjANBgkqhkiG9w0BAQsFADBZ\n"
             + "MQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMTMwMQYDVQQDEypE\n"
-            + "aWdpQ2VydCBHbG9iYWwgRzIgVExTIFJTQSBTSEEyNTYgMjAyMCBDQTEwHhcNMjQx\n"
-            + "MjIzMDAwMDAwWhcNMjYwMTIzMjM1OTU5WjB0MQswCQYDVQQGEwJFQzEOMAwGA1UE\n"
-            + "CBMFQXp1YXkxDzANBgNVBAcTBkN1ZW5jYTEkMCIGA1UEChMbU0VSVklDSU8gREUg\n"
-            + "UkVOVEFTIElOVEVSTkFTMR4wHAYDVQQDExVzcmllbmxpbmVhLnNyaS5nb2IuZWMw\n"
-            + "ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCx3qNrIfml3GXdXYcWu1Th\n"
-            + "YPSEjL24JORo3hgjkaYRBmFKtBeWtmNNnE8Mp3J+aIF2cnMx2fRwWUXoryG2X/Be\n"
-            + "vZYxEAZfM6OXqo61HA+zqujdlLoiMtNPbdKMQoulHNyMFXDF8KvcksWQUsNro6aZ\n"
-            + "SchuPDtzVFZWskXVXR6KAds/aBJWtSYmGWPhkNN9IdUX297vIPYozy6p1WwcXoMZ\n"
-            + "tRZgjh5PHvjZA6tiHZFfjddjjIiyf/P3cAmjSvY/ARjTVJi6FK0QvlbKIWv84p2z\n"
-            + "mDF9QojghaR1svRe196BksY5Oaxj48HRn2YfyCM2YA6xZV4RrqsGh1a1RtQ9yv3t\n"
-            + "AgMBAAGjggOTMIIDjzAfBgNVHSMEGDAWgBR0hYDAZsffN97PvSk3qgMdvu3NFzAd\n"
-            + "BgNVHQ4EFgQUiJfMAB34G5Xj24SHgTzknw2LCIUwIAYDVR0RBBkwF4IVc3JpZW5s\n"
-            + "aW5lYS5zcmkuZ29iLmVjMD4GA1UdIAQ3MDUwMwYGZ4EMAQICMCkwJwYIKwYBBQUH\n"
-            + "AgEWG2h0dHA6Ly93d3cuZGlnaWNlcnQuY29tL0NQUzAOBgNVHQ8BAf8EBAMCBaAw\n"
-            + "HQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMIGfBgNVHR8EgZcwgZQwSKBG\n"
-            + "oESGQmh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEdsb2JhbEcyVExT\n"
-            + "UlNBU0hBMjU2MjAyMENBMS0xLmNybDBIoEagRIZCaHR0cDovL2NybDQuZGlnaWNl\n"
-            + "cnQuY29tL0RpZ2lDZXJ0R2xvYmFsRzJUTFNSU0FTSEEyNTYyMDIwQ0ExLTEuY3Js\n"
-            + "MIGHBggrBgEFBQcBAQR7MHkwJAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2lj\n"
-            + "ZXJ0LmNvbTBRBggrBgEFBQcwAoZFaHR0cDovL2NhY2VydHMuZGlnaWNlcnQuY29t\n"
-            + "L0RpZ2lDZXJ0R2xvYmFsRzJUTFNSU0FTSEEyNTYyMDIwQ0ExLTEuY3J0MAwGA1Ud\n"
-            + "EwEB/wQCMAAwggGABgorBgEEAdZ5AgQCBIIBcASCAWwBagB3AJaXZL9VWJet90OH\n"
-            + "aDcIQnfp8DrV9qTzNm5GpD8PyqnGAAABk/D5VK4AAAQDAEgwRgIhAMxhciSMAh/K\n"
-            + "naI237TBD7qcK2sNR+Yrxp33dqKSLILoAiEA2UssmF0Ht6eUovbbIWLN1aQKtd8H\n"
-            + "r1vBX6UWUoRGMpIAdgBkEcRspBLsp4kcogIuALyrTygH1B41J6vq/tUDyX3N8AAA\n"
-            + "AZPw+VSNAAAEAwBHMEUCIQD0TLLzkg10q58G7qdlf5ug2OBvkpUsxznFVjb5S0+i\n"
-            + "HwIgfRb8cLoqf8pQycew38pE9lO5vXi77L7U6OqyO4FwceQAdwBJnJtp3h187Pw2\n"
-            + "3s2HZKa4W68Kh4AZ0VVS++nrKd34wwAAAZPw+VSgAAAEAwBIMEYCIQCBxShySgnw\n"
-            + "IokvNdWDrWLhsmwv/7YtXgwB5YeEBKTA/QIhAKFXnwA41iIBExm0xID3oMsHfLx8\n"
-            + "NmZtYrog0p+NkT42MA0GCSqGSIb3DQEBCwUAA4IBAQB+Lzwu+Coogn4fzmMPTSER\n"
-            + "V1nr/lIOqJZnGbLeqVD+5o19aYexqDquVjdMIojHwrAy7Xx7Jr0wk6R5fGO9FF2i\n"
-            + "tGnwOPufIwXeQa2c2mYFPvly4boC8Gga3unKVdQ+STxZe4Dueel0QU23slBA17nb\n"
-            + "ymPhkwZ7RUTmqbRbNur054EidD9oRNLUrj+ED262sUBQsz1OrYopRqYHaFmQzCC+\n"
-            + "5iLU7Zfcvzaq+SEaxtGXD2oIuR6wTSr8Em1ad5hli7CtcpPNP5yn+jFhE8xT7t54\n"
-            + "N6Cd6ThtNlsLoQfEGP0rUXgllxVh8z/0twIEdZfTfNnrc7eZdNMyt4zdS81EZYaK\n"
+            + "aWdpQ2VydCBHbG9iYWwgRzIgVExTIFJTQSBTSEEyNTYgMjAyMCBDQTEwHhcNMjYw\n"
+            + "MjE1MDAwMDAwWhcNMjcwMTE0MjM1OTU5WjBdMQswCQYDVQQGEwJFQzEPMA0GA1UE\n"
+            + "BxMGQ3VlbmNhMSQwIgYDVQQKExtTZXJ2aWNpbyBkZSBSZW50YXMgSW50ZXJuYXMx\n"
+            + "FzAVBgNVBAMTDmNlbC5zcmkuZ29iLmVjMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD\n"
+            + "QgAEfrrJQifvYPKhVgN+QSpuAOvKNwdiPEMZq7MRDZrJzIUMwv37q88i2HjDl6sY\n"
+            + "eB4/RcqYIjFbOdTgeZFYHxTADqOCA4AwggN8MB8GA1UdIwQYMBaAFHSFgMBmx983\n"
+            + "3s+9KTeqAx2+7c0XMB0GA1UdDgQWBBRdQbcrEzcCmCVQ6sg/1S1GcvjD0TAZBgNV\n"
+            + "HREEEjAQgg5jZWwuc3JpLmdvYi5lYzA+BgNVHSAENzA1MDMGBmeBDAECAjApMCcG\n"
+            + "CCsGAQUFBwIBFhtodHRwOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwDgYDVR0PAQH/\n"
+            + "BAQDAgOIMBMGA1UdJQQMMAoGCCsGAQUFBwMBMIGfBgNVHR8EgZcwgZQwSKBGoESG\n"
+            + "Qmh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEdsb2JhbEcyVExTUlNB\n"
+            + "U0hBMjU2MjAyMENBMS0xLmNybDBIoEagRIZCaHR0cDovL2NybDQuZGlnaWNlcnQu\n"
+            + "Y29tL0RpZ2lDZXJ0R2xvYmFsRzJUTFNSU0FTSEEyNTYyMDIwQ0ExLTEuY3JsMIGH\n"
+            + "BggrBgEFBQcBAQR7MHkwJAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmRpZ2ljZXJ0\n"
+            + "LmNvbTBRBggrBgEFBQcwAoZFaHR0cDovL2NhY2VydHMuZGlnaWNlcnQuY29tL0Rp\n"
+            + "Z2lDZXJ0R2xvYmFsRzJUTFNSU0FTSEEyNTYyMDIwQ0ExLTEuY3J0MAwGA1UdEwEB\n"
+            + "/wQCMAAwggF+BgorBgEEAdZ5AgQCBIIBbgSCAWoBaAB2AExj3JjlnB2riPYeij3e\n"
+            + "ro+rRKM3e1+blMP7oZz8wb4mAAABnF75hZgAAAQDAEcwRQIgGCnzPdzdEqafUp9o\n"
+            + "zhTmZ03a7s3vYlaLsViqQdnli4ACIQDn1F1Pib+HErletjG+oDGA2sEWmYiKY5vS\n"
+            + "NShKuAlBaAB1AByfaCzp+vBFaVD4G5aKh93bMhDYTObIsuOCUkrEz1mfAAABnF75\n"
+            + "hYkAAAQDAEYwRAIgIoYlIS/sFIqXsQbYxt6JcMZtfJvkGWmxhV1IoYlVKq4CIGQc\n"
+            + "VJ8GL16L/9eHMtrBOTDbWspq4W4FhMsbU/YepJy5AHcAYEyar3p/d18B1Ab8kg3I\n"
+            + "mesLHH34yVIb+voXdzuXi8kAAAGcXvmGzwAABAMASDBGAiEAgdPKkc3+5Arnb+g4\n"
+            + "VXWSmqN+lW6svsY3yqkh7qZ4YRICIQD0MtWkE6s6AglP/spZ5N+olbyn0rMKRlbb\n"
+            + "CjR1PSK9VDANBgkqhkiG9w0BAQsFAAOCAQEANEQ42R84HFQMsZgpUN1kgt4A/trP\n"
+            + "L12aTWOEaPL9/5tVdNY3BesH/a7plPp5hSWjHRkUI1XboeBeq3nLTY6S5gwb7Y54\n"
+            + "eenlgih9SxsIWfcuKA1E26SGs6sqU/kBcvdi+yaDvuPoDN9/ZKpmVZ4s7hbLdSMk\n"
+            + "WvdW/zCbI3i/+diSEMjxPuz+8bVeO36zggWNMth/FkubYofGuNWFIBGUSDdgo2Ox\n"
+            + "1L22tARPL3ma/+Rnafc8AwBFWybUKxV36glXGgllHIrCEnpE988r1gn9RqGFChQu\n"
+            + "zPnET79AIl0QP5oSw2rgFrMZaQWU1s2WUBm+N6g2xqyb9b2DX6cxJHHgeA==\n"
             + "-----END CERTIFICATE-----";
 
     public static String archivoToString(String rutaArchivo) {
@@ -1033,6 +1028,109 @@ public class ArchivoUtils {
 //            
 
         return new InfoPersona(contenido, direccion);
+    }
+
+    public static Date recuperarFecha(Date fecha, String tipo) {
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaSinHoraStr = sdf.format(fecha);
+        String horaStr = "00:00:00";
+        // Hora a agregar
+        if (tipo.equals("fin")) {
+            horaStr = "23:59:59";
+        }
+
+        // Formato de fecha y hora
+        SimpleDateFormat formatoFechaHora = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        try {
+            // Convertir fecha sin hora a objeto Date
+            Date fechaSinHora = formatoFechaHora.parse(fechaSinHoraStr + " 00:00:00");
+
+            // Concatenar la hora a la fecha sin hora
+            String fechaConHoraStr = fechaSinHoraStr + " " + horaStr;
+            System.out.println(fechaConHoraStr);
+
+            // Convertir la cadena con fecha y hora a objeto Date
+            Date fechaConHora = formatoFechaHora.parse(fechaConHoraStr);
+            System.out.println(fechaConHora);
+
+            // Imprimir los objetos Date resultantes
+            return fechaConHora;
+        } catch (java.text.ParseException e) {
+            e.printStackTrace();
+            return fecha;
+        }
+    }
+
+//    public static String token(String cedula) {
+//        String contenido = "";
+//        String direccion = "";
+//        System.out.println("gestion doc");
+//
+//        X509TrustManager trustManager;
+//        SSLSocketFactory sslSocketFactory;
+//        try {
+//            HandshakeCertificates certificates = new HandshakeCertificates.Builder()
+//                    .addTrustedCertificate(letsEncryptCertificateAuthorityALPHA)
+//                    .addTrustedCertificate(letsEncryptCertificateAuthorityALPHA)
+//                    .addTrustedCertificate(letsEncryptCertificateAuthorityALPHA)
+//                    // Uncomment if standard certificates are also required.
+//                    //.addPlatformTrustedCertificates()
+//                    .build();
+//
+////            OkHttpClient client = new OkHttpClient.Builder()
+////                        .sslSocketFactory(certificates.sslSocketFactory(), certificates.trustManager())
+////                        .build();
+////            Request request = new Request.Builder()
+////                        .url("https://www.gestiondocumental.gob.ec/Administracion/usuarios/validar_datos_registro_civil.php?cedula=" + cedula)
+////                        .build();
+//            System.out.println("EEEE");
+//
+//            try {
+//                OkHttpClient client = new OkHttpClient().newBuilder()
+//                        .build();
+//                MediaType mediaType = MediaType.parse("application/json;charset=utf-8");
+//                RequestBody body = RequestBody.create(mediaType, "{\r\n  \"api_key\": \"689652829f001d7d\",\r\n  \"api_secret\": \"d7f286ac80dd40ac4df7db7e6e7186d5467985b6\"\r\n}");
+//                Request request = new Request.Builder()
+//                        .url("https://emea.api.hvca.globalsign.com:8443/v2/login")
+//                        .method("POST", body)
+//                        .addHeader("Content-Type", "application/json;charset=utf-8")
+//                        .build();
+//                Response response = client.newCall(request).execute();
+//
+//            } catch (IOException e) {
+//                System.out.println("ERROR IOException " + e.getMessage());
+//            }
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
+////            
+//
+//        return "";
+//    }ç
+    public static String formatearFecha(Date fecha) {
+
+        // Formato de fecha y hora
+        SimpleDateFormat formatoFechaHora = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        try {
+            // Convertir fecha sin hora a objeto Date
+//            Date fechaSinHora = formatoFechaHora.parse(fechaSinHoraStr + " 00:00:00");
+
+            // Concatenar la hora a la fecha sin hora
+//            String fechaConHoraStr = fechaSinHoraStr + " " + horaStr;
+//            System.out.println(fechaConHoraStr);
+            // Convertir la cadena con fecha y hora a objeto Date
+            String fechaConHora = formatoFechaHora.format(fecha);
+            System.out.println(fechaConHora);
+
+            // Imprimir los objetos Date resultantes
+            return fechaConHora;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
     }
 
     static final X509Certificate comodoRsaCertificationAuthority = Certificates.decodeCertificatePem(certGestDoc);

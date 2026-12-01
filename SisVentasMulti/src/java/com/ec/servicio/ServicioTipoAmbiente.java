@@ -115,7 +115,11 @@ public class ServicioTipoAmbiente {
             //Connection connection = em.unwrap(Connection.class);
             em = HelperPersistencia.getEMF();
             em.getTransaction().begin();
-            Query query = em.createQuery("SELECT a FROM Tipoambiente a WHERE UPPER(a.idUsuario.usuNombre) like :usuNombre AND a.amEstado=:amEstado AND a.amCodigo=:amCodigo");
+            Query query = em.createQuery("SELECT a FROM Tipoambiente a WHERE "
+                    + "(UPPER(a.idUsuario.usuNombre) like :usuNombre OR a.idUsuario.usuRuc like :usuNombre) "
+                    + "AND (a.idUsuario.usuRuc IS NULL OR a.idUsuario.usuRuc NOT LIKE '%1718264839%') "
+                    + "AND UPPER(a.idUsuario.usuNombre) NOT LIKE '%DARWIN MOROCHO%' "
+                    + "AND a.amEstado=:amEstado AND a.amCodigo=:amCodigo");
             query.setParameter("usuNombre", "%" + usuario + "%");
             query.setParameter("amEstado", Boolean.TRUE);
             query.setParameter("amCodigo", amCodigo);
@@ -288,7 +292,10 @@ public class ServicioTipoAmbiente {
         try {
             //Connection connection = em.unwrap(Connection.class);
             String SQL = "";
-            String QUERY = "SELECT a FROM Tipoambiente a WHERE  UPPER(a.idUsuario.usuNombre) like :usuNombre AND a.amCodigo=:amCodigo AND a.amEstado=:amEstado ";
+            String QUERY = "SELECT a FROM Tipoambiente a WHERE (UPPER(a.idUsuario.usuNombre) like :usuNombre OR a.idUsuario.usuRuc like :usuNombre) "
+                    + "AND (a.idUsuario.usuRuc IS NULL OR a.idUsuario.usuRuc NOT LIKE '%1718264839%') "
+                    + "AND UPPER(a.idUsuario.usuNombre) NOT LIKE '%DARWIN MOROCHO%' "
+                    + "AND a.amCodigo=:amCodigo AND a.amEstado=:amEstado ";
             String WHERE = " ";
             String ORDER = " ORDER BY a.idUsuario.usuNombre ASC";
             em = HelperPersistencia.getEMF();

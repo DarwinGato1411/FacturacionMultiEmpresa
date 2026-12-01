@@ -16,7 +16,6 @@ import com.ec.servicio.ServicioCliente;
 import com.ec.servicio.ServicioFactura;
 import com.ec.servicio.ServicioNotaCredito;
 import com.ec.servicio.ServicioTipoAmbiente;
-import ec.gob.sri.comprobantes.exception.RespuestaAutorizacionException;
 import ec.gob.sri.comprobantes.ws.RespuestaSolicitud;
 import ec.gob.sri.comprobantes.ws.aut.Autorizacion;
 import ec.gob.sri.comprobantes.ws.aut.RespuestaComprobante;
@@ -50,6 +49,9 @@ public class UtilitarioAutorizarSRI {
 
     public void autorizarSRI(Factura valor)
             throws JRException, IOException, NamingException, SQLException, ClassNotFoundException, InstantiationException, IllegalAccessException {
+        if (AutorizarDocumentos.yaAutorizada(valor)) {
+            return;
+        }
 
         Session sess = Sessions.getCurrent();
         credential = (UserCredential) sess.getAttribute(EnumSesion.userCredential.getNombre());
@@ -140,7 +142,7 @@ public class UtilitarioAutorizarSRI {
         /*GUARDAMOS LA CLAVE DE ACCESO ANTES DE ENVIAR A AUTORIZAR*/
         valor.setFacClaveAcceso(claveAccesoComprobante);
         AutorizarDocumentos autorizarDocumentos = new AutorizarDocumentos();
-        RespuestaSolicitud resSolicitud = autorizarDocumentos.validar(datos, amb);
+        RespuestaSolicitud resSolicitud = autorizarDocumentos.validarConReintento(datos, amb);
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
@@ -152,7 +154,7 @@ public class UtilitarioAutorizarSRI {
 //                }
                 try {
 
-                    RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+                    RespuestaComprobante resComprobante = autorizarDocumentos.autorizarConReintento(claveAccesoComprobante, amb);
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -215,13 +217,13 @@ public class UtilitarioAutorizarSRI {
                             }
                         }
                     }
-                } catch (RespuestaAutorizacionException ex) {
-                    Logger.getLogger(ListaFacturas.class.getName()).log(Level.SEVERE, null, ex);
+                } catch (Exception ex) {
+                    Logger.getLogger(UtilitarioAutorizarSRI.class.getName()).log(Level.SEVERE, "Error SRI; no se duplica la factura", ex);
                 }
             } else {
                 ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                 valor.setEstadosri(resSolicitud.getEstado());
-                valor.setMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                valor.setMensajesri(AutorizarDocumentos.mensajesRecepcion(resSolicitud));
                 servicioFactura.modificar(valor);
             }
         }
@@ -323,7 +325,7 @@ public class UtilitarioAutorizarSRI {
         /*GUARDAMOS LA CLAVE DE ACCESO ANTES DE ENVIAR A AUTORIZAR*/
         valor.setFacClaveAcceso(claveAccesoComprobante);
         AutorizarDocumentos autorizarDocumentos = new AutorizarDocumentos();
-        RespuestaSolicitud resSolicitud = autorizarDocumentos.validar(datos, amb);
+        RespuestaSolicitud resSolicitud = autorizarDocumentos.validarConReintento(datos, amb);
         if (resSolicitud != null && resSolicitud.getComprobantes() != null) {
             // Autorizacion autorizacion = null;
 
@@ -335,7 +337,7 @@ public class UtilitarioAutorizarSRI {
 //                }
                 try {
 
-                    RespuestaComprobante resComprobante = autorizarDocumentos.autorizarComprobante(claveAccesoComprobante, amb);
+                    RespuestaComprobante resComprobante = autorizarDocumentos.autorizarConReintento(claveAccesoComprobante, amb);
                     for (Autorizacion autorizacion : resComprobante.getAutorizaciones().getAutorizacion()) {
                         FileOutputStream nuevo = null;
 
@@ -393,14 +395,13 @@ public class UtilitarioAutorizarSRI {
                         }
 
                     }
-                } catch (RespuestaAutorizacionException ex) {
-                    Logger.getLogger(ListaFacturas.class
-                            .getName()).log(Level.SEVERE, null, ex);
+                } catch (Exception ex) {
+                    Logger.getLogger(UtilitarioAutorizarSRI.class.getName()).log(Level.SEVERE, "Error SRI nota de crédito; no se duplica", ex);
                 }
             } else {
                 ArchivoUtils.FileCopy(pathArchivoFirmado, pathArchivoNoAutorizado);
                 valor.setEstadosri(resSolicitud.getEstado());
-                valor.setMensajesri(resSolicitud.getComprobantes().getComprobante().get(0).getMensajes().getMensaje().get(0).getMensaje());
+                valor.setMensajesri(AutorizarDocumentos.mensajesRecepcion(resSolicitud));
                 servicioNotaCredito.modificar(valor);
             }
         }

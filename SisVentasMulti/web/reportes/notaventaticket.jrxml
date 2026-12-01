@@ -359,7 +359,9 @@ and tipoambiente.am_estado is true;]]>
 				<imageExpression class="java.lang.String"><![CDATA[$F{am_dir_img_punto_venta}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="60" y="59" width="111" height="13"/>
+				<reportElement x="60" y="59" width="111" height="13">
+					<printWhenExpression><![CDATA[$F{am_telefono} !=null]]></printWhenExpression>
+				</reportElement>
 				<textElement/>
 				<textFieldExpression class="java.lang.String"><![CDATA["Telf. " +$F{am_telefono}]]></textFieldExpression>
 			</textField>
